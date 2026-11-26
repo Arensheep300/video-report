@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剪片學習紀錄 11/26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+/* Layout: one long timeline. Each version = a row with phone-shaped video on the left, notes on the right; stacks on phones. */
+:root{
+  --bg:#f5f4f1; --surface:#ffffff; --ink:#22262b; --muted:#5f6670; --line:#dcd9d3;
+  --accent:#3b5f86; --gold:#9a7440; --good:#2f7a4f; --soft:#eef2f6;
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191d; --surface:#1f2328; --ink:#e9e6e0; --muted:#a3a9b1; --line:#343a41;
+  --accent:#8fb1d6; --gold:#d2ab72; --good:#79c39a; --soft:#252b33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191d; --surface:#1f2328; --ink:#e9e6e0; --muted:#a3a9b1; --line:#343a41;
+  --accent:#8fb1d6; --gold:#d2ab72; --good:#79c39a; --soft:#252b33; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:clamp(28px,5vw,42px);font-weight:900}
+h2{font-size:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:20px}
+p{margin:0}
+.lede{color:var(--muted);margin-top:12px;max-width:62ch}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font-family:var(--serif);font-size:28px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+tr:last-child td{border-bottom:0}
+.ver{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}
+.ver video{width:100%;aspect-ratio:9/16;max-width:100%;background:#000;border-radius:14px;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent);margin-right:6px}
+.meta{color:var(--muted);font-size:14px;margin-top:4px}
+.block{margin-top:14px}
+.block h4{margin:0 0 4px;font-size:14px;color:var(--gold);letter-spacing:.06em}
+.quote{border-left:3px solid var(--gold);padding:6px 12px;background:var(--surface);border-radius:0 8px 8px 0;font-size:15px}
+ul{margin:0;padding-left:1.2em}
+li{margin:2px 0}
+.strip{margin-top:14px;border-radius:10px;border:1px solid var(--line);width:100%}
+figure{margin:20px 0 0}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.wave{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.wave img{width:100%;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.small{max-width:260px}
+.up{color:var(--good);font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin-top:16px;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px 52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:700;text-align:center;line-height:26px;font-size:14px}
+@media (max-width:640px){.ver{grid-template-columns:1fr}.ver video{max-width:260px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="eyebrow">🎬 爆款短影音工廠・11/26 學習紀錄</p>
+  <h1>一支提詞口播片，從「蠻差的」到第五版</h1>
+  <p class="lede">今天羊大給了一支原始素材、兩個對標和四次回饋。這份紀錄寫下每一版收到什麼、怎麼改、進步在哪裡，每一版都附影片和截圖。全部只用免費工具，剪片、字幕、配樂都由 Claude 用程式完成。</p>
+
+  <div class="summary">
+    <div class="stat"><b>7 支</b><span>成品影片（樣片 2 支＋剪片 5 版）</span></div>
+    <div class="stat"><b>58 → 45 秒</b><span>同一段內容，剪掉換氣和空檔</span></div>
+    <div class="stat"><b>4.9 → 6.3 字</b><span>每秒字數（對標爆款 7.3）</span></div>
+    <div class="stat"><b>2.3 → 0.6 秒</b><span>最長停頓</span></div>
+  </div>
+
+  <h2>羊大今天給的資料</h2>
+  <div class="tbl"><table>
+    <tr><th>時間</th><th>給了什麼</th><th>我拿來做什麼</th></tr>
+    <tr><td>15:24</td><td>問：字卡跳動、音效還沒做嗎？片要丟哪？</td><td>開了 Drive 資料夾「給CC剪片」</td></tr>
+    <tr><td>15:55</td><td>Drive 資料夾：IMG_3956、IMG_3957（提詞拍法原片）</td><td>自己下載、轉逐字稿、挑句子剪第一版</td></tr>
+    <tr><td>16:23</td><td>「蠻差的」＋對標 IG kira000</td><td>拆解對方的爆款剪法 → 第二版</td></tr>
+    <tr><td>16:38</td><td>「字卡選字很醜、氣口太大、要節奏感，目標長粉」</td><td>量化研究爆款節奏 → 第三版</td></tr>
+    <tr><td>17:11</td><td>Threads 一篇有質感的輪播：「你做的超級無敵廉價」</td><td>拆解美感原則 → 第四版</td></tr>
+    <tr><td>18:11</td><td>（事業策略轉達）人太靠下、太大、切太多，以頭當比例尺</td><td>寫人臉偵測取景 → 第五版</td></tr>
+  </table></div>
+
+  <h2>原始素材長這樣</h2>
+  <div class="two">
+    <figure class="small"><img src="img/raw.jpg" alt="原片畫面：坐在白磚牆前沙發上的講者" style="border-radius:10px"><figcaption>原片：直拍 1080×1920，旁邊的人先唸一句，本人再對鏡頭講一句（提詞拍法），約 3 分鐘。</figcaption></figure>
+    <div>
+      <h3>剪之前先做的事</h3>
+      <ol class="steps">
+        <li>語音辨識（SenseVoice，免費、離線）把整支轉成逐字稿，每個字都有時間和音量</li>
+        <li>分出誰在講：提詞的人離麥克風遠，音量小 10～15 dB，只留本人</li>
+        <li>同一句講了好幾次就挑最好的一次，排成有邏輯的順序（開場 → 5 點 → 結尾提問）</li>
+        <li>寫成 clips.json 交給剪片程式，接片、字幕、音效、配樂都自動完成</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>每一版的進步</h2>
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v0b.mp4"></video>
+    <div>
+      <span class="tag">起點</span><span class="tag">樣片 1：請假三天</span>
+      <p class="meta">11/25 晚上做的全自動樣片｜第一版 47.3 秒（夜景背景）・第二版 44.6 秒（左邊播放的這支）</p>
+      <div class="block"><h4>怎麼做的</h4><ul><li>從抖音找爆款（倍數＝這支觀看 ÷ 帳號中位數，看了 652 支）→ 拆解 → 重寫成新腳本</li><li>AI 配音＋一字一字跳出的字幕＋自己作的配樂</li><li>第二版每 3 秒換一張跟台詞有關的畫面卡，語速加快 15%</li></ul></div>
+      <div class="block"><h4>羊大回饋</h4><p class="quote">「目前看起來覺得還可以」，問字卡跳動和音效做了沒 → 接著給了真人素材</p></div>
+      <p class="meta" style="margin-top:10px">第一版影片：<a href="vid/v0a.mp4" target="_blank" rel="noopener">開新分頁看</a></p>
+    </div>
+  </section>
+  <img class="strip" src="img/v0a.jpg" alt="樣片第一版三個畫面：夜景背景加字幕">
+  <img class="strip" src="img/v0b.jpg" alt="樣片第二版三個畫面：畫面卡加字幕">
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v1.mp4"></video>
+    <div>
+      <span class="tag">第一版</span><span class="tag">剪片 1：跟同事有些話不要講</span>
+      <p class="meta">55.0 秒</p>
+      <div class="block"><h4>怎麼做的</h4><ul><li>從提詞原片挑出本人講得最好的每一句，接成 9:16</li><li>字幕逐字跳出、重點字變色，加音效和配樂</li></ul></div>
+      <div class="block"><h4>羊大回饋</h4><p class="quote">「蠻差的，你有辦法去看 IG 嗎？」→ 給了對標帳號 kira000</p></div>
+    </div>
+  </section>
+  <img class="strip" src="img/v1.jpg" alt="第一版三個畫面：全身入鏡，黑底黃字字幕">
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v2.mp4"></video>
+    <div>
+      <span class="tag">第二版</span><span class="tag">學 kira000</span>
+      <p class="meta">58.4 秒</p>
+      <div class="block"><h4>學到什麼、怎麼改</h4><ul><li>拆對標：開頭黑底＋16:9 畫面放最有力的一句、大標固定在上方、近景</li><li>改成裁近景、加開場鉤子、襯線字幕</li></ul></div>
+      <div class="block"><h4>羊大回饋</h4><p class="quote">「字卡選字很醜，你剪的氣口太大了，短影音需要節奏感…去學爆款破萬的影片怎麼做，目標是長粉絲」</p></div>
+    </div>
+  </section>
+  <img class="strip" src="img/v2.jpg" alt="第二版三個畫面：近景，小字幕">
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v3.mp4"></video>
+    <div>
+      <span class="tag">第三版</span><span class="tag">節奏版</span>
+      <p class="meta">45.0 秒｜<span class="up">短了 13 秒，內容一樣</span></p>
+      <div class="block"><h4>學到什麼</h4><ul><li>先量化：用語音辨識量對標爆款每秒 7.3 字、最長停頓 0.42 秒；我們第二版每秒 4.9 字、停頓 19 次共 14.5 秒</li><li>爆款剪法：句中停頓剪到 0.05～0.15 秒、整支加速 1.05～1.1 倍、每 1.5～3 秒畫面要有變化、列點型上方放「1／5」讓人看完、追蹤提示放最後並帶理由</li></ul></div>
+      <div class="block"><h4>怎麼改</h4><ul><li>程式自動「收氣口」：超過 0.2 秒的停頓都縮成 0.12 秒，再加速 1.08 倍</li><li>門檻試過 -55 dB 會吃掉句尾輕聲字，改成 -60 dB，每段再用語音辨識驗證沒掉字</li><li>換句輕推近、編號標籤、進度條、最後追蹤提示</li></ul></div>
+      <div class="block"><h4>羊大回饋</h4><p class="quote">「你做的超級無敵廉價…去學習什麼叫美感」→ 給了一篇 Threads 有質感的輪播</p></div>
+    </div>
+  </section>
+  <img class="strip" src="img/v3.jpg" alt="第三版三個畫面：白字黑邊、黃色編號標籤">
+  <div class="two" style="margin-top:14px">
+    <figure class="wave"><img src="img/wave_v2.png" alt="第二版 12 秒聲音波形，中間有很多平的空白"><figcaption>第二版同一段 12 秒：波形中間平的地方都是換氣和空檔</figcaption></figure>
+    <figure class="wave"><img src="img/wave_v3.png" alt="第三版 12 秒聲音波形，幾乎沒有空白"><figcaption>第三版：空檔收掉，一路連著講</figcaption></figure>
+  </div>
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v4.mp4"></video>
+    <div>
+      <span class="tag">第四版</span><span class="tag">質感版</span>
+      <p class="meta">45.0 秒｜節奏照第三版</p>
+      <div class="block"><h4>學到什麼：廉價感從哪來</h4><p>螢光黃方塊、粗黑描邊、卡通圓體、進度條、什麼都放大跳動，看起來就像免費模板。</p></div>
+      <div class="block"><h4>拆對標得出的 7 個美感原則</h4><ul><li>顏色從畫面取：米白磚牆＋丹寧 → 米白、深棕、金棕三色</li><li>標題用襯線特粗、內文用襯線粗體，不描黑邊</li><li>靠左對齊、留白多，標題區墊米白漸層</li><li>字幕卡＝半透明米白＋細金框＋圓角；頁碼「03 / 05」小小放右上</li><li>重點字只換金棕色，不放大</li><li>動畫只有淡入加微浮，點綴只用小小的 ✦</li><li>調色：降飽和、偏暖、微提亮</li></ul></div>
+      <div class="block"><h4>羊大回饋</h4><p class="quote">人物位置太靠下、人要縮小、切掉太多 → 以頭的大小當比例尺</p></div>
+    </div>
+  </section>
+  <img class="strip" src="img/v4.jpg" alt="第四版三個畫面：米白漸層、襯線標題、細框字幕卡，人物很大">
+
+  <section class="ver">
+    <video controls preload="metadata" playsinline src="vid/v5.mp4"></video>
+    <div>
+      <span class="tag">第五版</span><span class="tag">以頭取景</span>
+      <p class="meta">45.0 秒｜<span class="up">頭高佔畫面 31% → 21%，肩膀完整</span></p>
+      <div class="block"><h4>怎麼改</h4><ul><li>人臉偵測（OpenCV，免費）從整支片抽 12 格，找出頭的位置和大小</li><li>頭頂＝臉框再往上 0.3 個臉高；用頭高當比例尺，算人要放多大、放在哪</li><li>不再硬裁：放大後蓋得滿畫面才裁，不切頭頂和肩膀；人要縮很小才墊模糊背景</li><li>標題縮小、往上移，放在頭頂上方</li></ul></div>
+      <div class="block"><h4>規格（暫定版）</h4><p>頭高 17%（15～21% 都可以）、頭頂離上緣 24～30%、字幕卡在胸口附近。拿到羊大用模板做的 2～3 支成品，量過就改成正式版。</p></div>
+    </div>
+  </section>
+  <img class="strip" src="img/v5.jpg" alt="第五版三個畫面：人物縮小，肩膀完整">
+  <div class="two">
+    <figure class="small"><img src="img/face.jpg" alt="原片上畫出臉框和頭頂、下巴兩條線" style="border-radius:10px"><figcaption>程式抓到的臉框（藍）和頭高（綠），頭高就是取景用的比例尺</figcaption></figure>
+    <figure><img src="img/v4v5.jpg" alt="最左第四版人物很大，右邊四張第五版人物縮小" style="border-radius:10px;width:100%"><figcaption>最左是第四版，右邊四張是第五版</figcaption></figure>
+  </div>
+
+  <h2>現在學到的程度</h2>
+  <div class="tbl"><table>
+    <tr><th>能力</th><th>做到哪</th></tr>
+    <tr><td>挑句子</td><td>提詞原片自動分出本人和提詞的人，每句挑最好的一次</td></tr>
+    <tr><td>節奏</td><td>自動收氣口、加速，數字對標爆款（每秒 6.3 字，爆款 7.3）</td></tr>
+    <tr><td>字幕與版面</td><td>三套風格可切換：節奏版、質感版、kira 風；顏色和字型照美感原則</td></tr>
+    <tr><td>取景</td><td>以頭為比例尺自動取景，不切頭頂和肩膀</td></tr>
+    <tr><td>聲音</td><td>自己作的原創配樂墊底，音效只放在換段</td></tr>
+    <tr><td>發片</td><td>IG Reels 程式上傳已接好，沒聲音的影片會自動配樂（真發前一定先給羊大看）</td></tr>
+  </table></div>
+  <h3 style="margin-top:28px">還要靠羊大的</h3>
+  <ul style="margin-top:8px"><li>2～3 支她用模板做好的成品，用來把人形比例改成正式版</li><li>發片後的數據：30 秒版和 45 秒版哪個長粉多、追蹤提示要放字卡還是請講者說出口</li></ul>
+</div>
+
+</body>
+</html>
